@@ -22,6 +22,12 @@ const DEPRECATED_FLAT_FIELD = {
   deprecated: true,
 };
 
+// flat counterparts of the `width`/`height` filters, mutually exclusive with the structured filter tree
+const DIMENSION_FLAT_FIELD = {
+  ...new HistoryBuilder().added('v3.4.0').deprecated('v3.4.0').getExtensions(),
+  deprecated: true,
+};
+
 const BaseSearchSchema = z.object({
   libraryId: z.uuidv4().nullish().describe('Library ID to filter by').meta(DEPRECATED_FLAT_FIELD),
   type: AssetTypeSchema.optional().meta(DEPRECATED_FLAT_FIELD),
@@ -65,6 +71,8 @@ const BaseSearchSchema = z.object({
       deprecated: true,
     }),
   ocr: z.string().optional().describe('Filter by OCR text content').meta(DEPRECATED_FLAT_FIELD),
+  minWidth: z.int().min(1).optional().describe('Minimum width in pixels, as displayed').meta(DIMENSION_FLAT_FIELD),
+  minHeight: z.int().min(1).optional().describe('Minimum height in pixels, as displayed').meta(DIMENSION_FLAT_FIELD),
 });
 
 const BaseSearchWithResultsSchema = BaseSearchSchema.extend({
@@ -74,6 +82,21 @@ const BaseSearchWithResultsSchema = BaseSearchSchema.extend({
 });
 
 const LargeAssetSearchSchema = BaseSearchWithResultsSchema.extend({
+  // sent as query parameters, so they have to be coerced
+  minWidth: z.coerce
+    .number()
+    .int()
+    .min(1)
+    .optional()
+    .describe('Minimum width in pixels, as displayed')
+    .meta(DIMENSION_FLAT_FIELD),
+  minHeight: z.coerce
+    .number()
+    .int()
+    .min(1)
+    .optional()
+    .describe('Minimum height in pixels, as displayed')
+    .meta(DIMENSION_FLAT_FIELD),
   minFileSize: z.coerce.number().int().min(0).optional().describe('Minimum file size in bytes'),
   size: z.coerce.number().int().min(1).max(1000).default(250).describe('Number of results to return'),
 }).meta({ id: 'LargeAssetSearchDto' });
@@ -268,6 +291,8 @@ const searchFilterBranchShape = {
   ocr: StringSimilarityFilterSchema,
   rating: NumberFilterNullableSchema,
   fileSizeInBytes: NumberFilterSchema,
+  width: NumberFilterNullableSchema,
+  height: NumberFilterNullableSchema,
   takenAt: DateFilterSchema,
   createdAt: DateFilterSchema,
   updatedAt: DateFilterSchema,

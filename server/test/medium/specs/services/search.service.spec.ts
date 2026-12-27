@@ -34,6 +34,16 @@ const setup = (db?: Kysely<DB>) => {
   });
 };
 
+const setupDimensions = async () => {
+  const { sut, ctx } = setup();
+  const { user } = await ctx.newUser();
+  const { asset: landscape } = await ctx.newAsset({ ownerId: user.id, width: 7680, height: 4320 });
+  const { asset: portrait } = await ctx.newAsset({ ownerId: user.id, width: 4320, height: 7680 });
+  await ctx.newAsset({ ownerId: user.id, width: 7679, height: 4320 });
+  await ctx.newAsset({ ownerId: user.id, width: null, height: null });
+  return { sut, auth: factory.auth({ user: { id: user.id } }), landscape, portrait };
+};
+
 beforeAll(async () => {
   defaultDatabase = await getKyselyDB();
 });
@@ -80,6 +90,27 @@ describe(SearchService.name, () => {
     await expect(sut.searchLargeAssets(auth, { size: 250 })).resolves.toEqual([
       expect.objectContaining({ id: visibleAsset.id }),
     ]);
+  });
+
+  describe('minimum dimensions', () => {
+    it('should filter by minWidth and minHeight', async () => {
+      const { sut, auth, landscape, portrait } = await setupDimensions();
+
+      const wide = await sut.searchMetadata(auth, { size: 250, minWidth: 7680, minHeight: 4320 });
+      expect(wide.assets.items.map(({ id }) => id)).toEqual([landscape.id]);
+
+      const tall = await sut.searchMetadata(auth, { size: 250, minHeight: 7680 });
+      expect(tall.assets.items.map(({ id }) => id)).toEqual([portrait.id]);
+    });
+
+    it('should filter by the structured width and height', async () => {
+      const { sut, auth, landscape } = await setupDimensions();
+      const response = await sut.searchMetadata(auth, {
+        size: 250,
+        filter: { width: { gte: 7680 }, height: { gte: 4320 } },
+      });
+      expect(response.assets.items.map(({ id }) => id)).toEqual([landscape.id]);
+    });
   });
 
   describe('searchStatistics', () => {

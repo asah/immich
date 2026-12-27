@@ -237,6 +237,8 @@
       description: $t('description'),
       queryAssetId: $t('query_asset_id'),
       ocr: $t('ocr'),
+      minWidth: $t('min_width_px'),
+      minHeight: $t('min_height_px'),
     };
     return keyMap[key] || key;
   }

@@ -12961,6 +12961,52 @@
             }
           },
           {
+            "name": "minHeight",
+            "required": false,
+            "in": "query",
+            "description": "Minimum height in pixels, as displayed",
+            "x-immich-history": [
+              {
+                "version": "v3.4.0",
+                "state": "Added"
+              },
+              {
+                "version": "v3.4.0",
+                "state": "Deprecated"
+              }
+            ],
+            "x-immich-state": "Deprecated",
+            "deprecated": true,
+            "schema": {
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "minWidth",
+            "required": false,
+            "in": "query",
+            "description": "Minimum width in pixels, as displayed",
+            "x-immich-history": [
+              {
+                "version": "v3.4.0",
+                "state": "Added"
+              },
+              {
+                "version": "v3.4.0",
+                "state": "Deprecated"
+              }
+            ],
+            "x-immich-state": "Deprecated",
+            "deprecated": true,
+            "schema": {
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "type": "integer"
+            }
+          },
+          {
             "name": "model",
             "required": false,
             "in": "query",
@@ -27792,6 +27838,42 @@
             ],
             "x-immich-state": "Deprecated"
           },
+          "minHeight": {
+            "deprecated": true,
+            "description": "Minimum height in pixels, as displayed",
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "type": "integer",
+            "x-immich-history": [
+              {
+                "version": "v3.4.0",
+                "state": "Added"
+              },
+              {
+                "version": "v3.4.0",
+                "state": "Deprecated"
+              }
+            ],
+            "x-immich-state": "Deprecated"
+          },
+          "minWidth": {
+            "deprecated": true,
+            "description": "Minimum width in pixels, as displayed",
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "type": "integer",
+            "x-immich-history": [
+              {
+                "version": "v3.4.0",
+                "state": "Added"
+              },
+              {
+                "version": "v3.4.0",
+                "state": "Deprecated"
+              }
+            ],
+            "x-immich-state": "Deprecated"
+          },
           "model": {
             "deprecated": true,
             "description": "Filter by camera model",
@@ -30690,6 +30772,42 @@
             ],
             "x-immich-state": "Deprecated"
           },
+          "minHeight": {
+            "deprecated": true,
+            "description": "Minimum height in pixels, as displayed",
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "type": "integer",
+            "x-immich-history": [
+              {
+                "version": "v3.4.0",
+                "state": "Added"
+              },
+              {
+                "version": "v3.4.0",
+                "state": "Deprecated"
+              }
+            ],
+            "x-immich-state": "Deprecated"
+          },
+          "minWidth": {
+            "deprecated": true,
+            "description": "Minimum width in pixels, as displayed",
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "type": "integer",
+            "x-immich-history": [
+              {
+                "version": "v3.4.0",
+                "state": "Added"
+              },
+              {
+                "version": "v3.4.0",
+                "state": "Deprecated"
+              }
+            ],
+            "x-immich-state": "Deprecated"
+          },
           "model": {
             "deprecated": true,
             "description": "Filter by camera model",
@@ -31416,6 +31534,9 @@
           "hasTags": {
             "$ref": "#/components/schemas/BoolFilter"
           },
+          "height": {
+            "$ref": "#/components/schemas/NumberFilterNullable"
+          },
           "id": {
             "$ref": "#/components/schemas/IdFilter"
           },
@@ -31485,6 +31606,9 @@
           },
           "visibility": {
             "$ref": "#/components/schemas/EnumFilterAssetVisibility"
+          },
+          "width": {
+            "$ref": "#/components/schemas/NumberFilterNullable"
           }
         },
         "type": "object"
@@ -31524,6 +31648,9 @@
           },
           "hasTags": {
             "$ref": "#/components/schemas/BoolFilter"
+          },
+          "height": {
+            "$ref": "#/components/schemas/NumberFilterNullable"
           },
           "id": {
             "$ref": "#/components/schemas/IdFilter"
@@ -31587,6 +31714,9 @@
           },
           "visibility": {
             "$ref": "#/components/schemas/EnumFilterAssetVisibility"
+          },
+          "width": {
+            "$ref": "#/components/schemas/NumberFilterNullable"
           }
         },
         "type": "object"
@@ -33598,6 +33728,42 @@
             ],
             "x-immich-state": "Deprecated"
           },
+          "minHeight": {
+            "deprecated": true,
+            "description": "Minimum height in pixels, as displayed",
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "type": "integer",
+            "x-immich-history": [
+              {
+                "version": "v3.4.0",
+                "state": "Added"
+              },
+              {
+                "version": "v3.4.0",
+                "state": "Deprecated"
+              }
+            ],
+            "x-immich-state": "Deprecated"
+          },
+          "minWidth": {
+            "deprecated": true,
+            "description": "Minimum width in pixels, as displayed",
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "type": "integer",
+            "x-immich-history": [
+              {
+                "version": "v3.4.0",
+                "state": "Added"
+              },
+              {
+                "version": "v3.4.0",
+                "state": "Deprecated"
+              }
+            ],
+            "x-immich-state": "Deprecated"
+          },
           "model": {
             "deprecated": true,
             "description": "Filter by camera model",
@@ -34357,6 +34523,42 @@
               },
               {
                 "version": "v3.2.0",
+                "state": "Deprecated"
+              }
+            ],
+            "x-immich-state": "Deprecated"
+          },
+          "minHeight": {
+            "deprecated": true,
+            "description": "Minimum height in pixels, as displayed",
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "type": "integer",
+            "x-immich-history": [
+              {
+                "version": "v3.4.0",
+                "state": "Added"
+              },
+              {
+                "version": "v3.4.0",
+                "state": "Deprecated"
+              }
+            ],
+            "x-immich-state": "Deprecated"
+          },
+          "minWidth": {
+            "deprecated": true,
+            "description": "Minimum width in pixels, as displayed",
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "type": "integer",
+            "x-immich-history": [
+              {
+                "version": "v3.4.0",
+                "state": "Added"
+              },
+              {
+                "version": "v3.4.0",
                 "state": "Deprecated"
               }
             ],

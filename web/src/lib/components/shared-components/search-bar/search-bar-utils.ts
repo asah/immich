@@ -5,6 +5,38 @@ import { DateTime } from 'luxon';
 import { t } from 'svelte-i18n';
 import type { SvelteSet } from 'svelte/reactivity';
 import { get } from 'svelte/store';
+import type { SearchDimensionsFilter } from '$lib/types';
+
+const WALL_ART_DISPLAYS = [
+  { labelKey: 'search_filter_dimensions_dual_5k', width: 10_240, height: 1440 },
+  { labelKey: 'search_filter_dimensions_8k_portrait', width: 4320, height: 7680 },
+  { labelKey: 'search_filter_dimensions_8k_landscape', width: 7680, height: 4320 },
+] as const;
+
+// half of each side is a quarter of the pixels, which is enough for content that gets upscaled before it is displayed
+export const SEARCH_DIMENSION_PRESETS = [1, 0.5].map((scale) => ({
+  scale,
+  presets: WALL_ART_DISPLAYS.map(({ labelKey, width, height }) => ({
+    labelKey,
+    minWidth: width * scale,
+    minHeight: height * scale,
+  })),
+}));
+
+export const formatDimensions = (width: number, height: number) => `${width} × ${height}`;
+
+export const getSearchDimensionsTitle = ({ minWidth, minHeight }: SearchDimensionsFilter) => {
+  const $t = get(t);
+  if (minWidth && minHeight) {
+    return `≥ ${formatDimensions(minWidth, minHeight)}`;
+  }
+  if (minWidth) {
+    return `${$t('width')} ≥ ${minWidth}`;
+  }
+  if (minHeight) {
+    return `${$t('height')} ≥ ${minHeight}`;
+  }
+};
 
 export enum SearchDatePreset {
   ThisYear,

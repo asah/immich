@@ -14,6 +14,7 @@
   import { Button, Icon, Text } from '@immich/ui';
   import {
     mdiAccount,
+    mdiArrowExpandAll,
     mdiCalendarBlank,
     mdiChevronDown,
     mdiChevronUp,
@@ -36,6 +37,7 @@
   import SearchButton from './SearchButton.svelte';
   import SearchCameraSection from './SearchCameraSection.svelte';
   import SearchDateSection from './SearchDateSection.svelte';
+  import SearchDimensionsSection from './SearchDimensionsSection.svelte';
   import SearchDisplaySection from './SearchDisplaySection.svelte';
   import SearchHistorySection from './SearchHistorySection.svelte';
   import SearchLocationSection from './SearchLocationSection.svelte';
@@ -49,6 +51,7 @@
     getPeople,
     getSearchDatePreset,
     getSearchDateTitle,
+    getSearchDimensionsTitle,
     getSearchMediaTitle,
     getSearchPeopleTitle,
     getSearchPlacesTitle,
@@ -105,6 +108,7 @@
     ),
   );
   let tagsTitle = $state<string>();
+  let dimensionsTitle = $derived(getSearchDimensionsTitle(searchManager.filter.dimensions));
   let mediaTitle = $derived(getSearchMediaTitle(searchManager.filter.mediaType));
 
   let filters = [
@@ -147,6 +151,12 @@
       icon: mdiImage,
       title: $t('media'),
       activeTitle: () => mediaTitle,
+    },
+    {
+      name: 'dimensions',
+      icon: mdiArrowExpandAll,
+      title: $t('dimensions'),
+      activeTitle: () => dimensionsTitle,
     },
   ];
 
@@ -355,6 +365,8 @@
             <SearchTagsSection bind:title={tagsTitle} parentPromise={tagsPromise} />
           {:else if activeFilter === 'media'}
             <SearchMediaSection />
+          {:else if activeFilter === 'dimensions'}
+            <SearchDimensionsSection />
           {/if}
         </div>
       {/if}

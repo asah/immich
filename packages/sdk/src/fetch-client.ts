@@ -2542,6 +2542,16 @@ export type NumberFilter = {
 export type BoolFilter = {
     eq: boolean;
 };
+export type NumberFilterNullable = {
+    eq?: number | null;
+    gt?: number;
+    gte?: number;
+    "in"?: number[];
+    lt?: number;
+    lte?: number;
+    ne?: number | null;
+    notIn?: number[];
+};
 export type IdFilter = {
     eq?: string;
     ne?: string;
@@ -2552,16 +2562,6 @@ export type IdFilterNullable = {
 };
 export type StringSimilarityFilter = {
     matches: string;
-};
-export type NumberFilterNullable = {
-    eq?: number | null;
-    gt?: number;
-    gte?: number;
-    "in"?: number[];
-    lt?: number;
-    lte?: number;
-    ne?: number | null;
-    notIn?: number[];
 };
 export type DateFilterNullable = {
     eq?: string | null;
@@ -2595,6 +2595,7 @@ export type SearchFilterBranch = {
     hasAlbums?: BoolFilter;
     hasPeople?: BoolFilter;
     hasTags?: BoolFilter;
+    height?: NumberFilterNullable;
     id?: IdFilter;
     isEncoded?: BoolFilter;
     isFavorite?: BoolFilter;
@@ -2616,6 +2617,7 @@ export type SearchFilterBranch = {
     "type"?: EnumFilterAssetType;
     updatedAt?: DateFilter;
     visibility?: EnumFilterAssetVisibility;
+    width?: NumberFilterNullable;
 };
 export type SearchFilter = {
     albumIds?: IdsFilter;
@@ -2629,6 +2631,7 @@ export type SearchFilter = {
     hasAlbums?: BoolFilter;
     hasPeople?: BoolFilter;
     hasTags?: BoolFilter;
+    height?: NumberFilterNullable;
     id?: IdFilter;
     isEncoded?: BoolFilter;
     isFavorite?: BoolFilter;
@@ -2651,6 +2654,7 @@ export type SearchFilter = {
     "type"?: EnumFilterAssetType;
     updatedAt?: DateFilter;
     visibility?: EnumFilterAssetVisibility;
+    width?: NumberFilterNullable;
 };
 export type SearchOrder = {
     direction?: AssetOrder;
@@ -2694,6 +2698,10 @@ export type MetadataSearchDto = {
     libraryId?: string | null;
     /** Filter by camera make */
     make?: string | null;
+    /** Minimum height in pixels, as displayed */
+    minHeight?: number;
+    /** Minimum width in pixels, as displayed */
+    minWidth?: number;
     /** Filter by camera model */
     model?: string | null;
     /** Filter by OCR text content */
@@ -2819,6 +2827,10 @@ export type RandomSearchDto = {
     libraryId?: string | null;
     /** Filter by camera make */
     make?: string | null;
+    /** Minimum height in pixels, as displayed */
+    minHeight?: number;
+    /** Minimum width in pixels, as displayed */
+    minWidth?: number;
     /** Filter by camera model */
     model?: string | null;
     /** Filter by OCR text content */
@@ -2886,6 +2898,10 @@ export type SmartSearchDto = {
     libraryId?: string | null;
     /** Filter by camera make */
     make?: string | null;
+    /** Minimum height in pixels, as displayed */
+    minHeight?: number;
+    /** Minimum width in pixels, as displayed */
+    minWidth?: number;
     /** Filter by camera model */
     model?: string | null;
     /** Filter by OCR text content */
@@ -2955,6 +2971,10 @@ export type StatisticsSearchDto = {
     libraryId?: string | null;
     /** Filter by camera make */
     make?: string | null;
+    /** Minimum height in pixels, as displayed */
+    minHeight?: number;
+    /** Minimum width in pixels, as displayed */
+    minWidth?: number;
     /** Filter by camera model */
     model?: string | null;
     /** Filter by OCR text content */
@@ -8112,7 +8132,7 @@ export function getExploreData(opts?: Oazapfts.RequestOpts) {
 /**
  * Search large assets
  */
-export function searchLargeAssets({ albumIds, city, country, createdAfter, createdBefore, isEncoded, isFavorite, isMotion, isNotInAlbum, isOffline, lensModel, libraryId, make, minFileSize, model, ocr, personIds, rating, size, state, tagIds, takenAfter, takenBefore, trashedAfter, trashedBefore, $type, updatedAfter, updatedBefore, visibility, withDeleted, withExif }: {
+export function searchLargeAssets({ albumIds, city, country, createdAfter, createdBefore, isEncoded, isFavorite, isMotion, isNotInAlbum, isOffline, lensModel, libraryId, make, minFileSize, minHeight, minWidth, model, ocr, personIds, rating, size, state, tagIds, takenAfter, takenBefore, trashedAfter, trashedBefore, $type, updatedAfter, updatedBefore, visibility, withDeleted, withExif }: {
     albumIds?: string[];
     city?: string | null;
     country?: string | null;
@@ -8127,6 +8147,8 @@ export function searchLargeAssets({ albumIds, city, country, createdAfter, creat
     libraryId?: string | null;
     make?: string | null;
     minFileSize?: number;
+    minHeight?: number;
+    minWidth?: number;
     model?: string | null;
     ocr?: string;
     personIds?: string[];
@@ -8163,6 +8185,8 @@ export function searchLargeAssets({ albumIds, city, country, createdAfter, creat
         libraryId,
         make,
         minFileSize,
+        minHeight,
+        minWidth,
         model,
         ocr,
         personIds,

@@ -91,6 +91,11 @@ export interface SearchExifOptions {
   rating?: number | null;
 }
 
+export interface SearchDimensionOptions {
+  minWidth?: number;
+  minHeight?: number;
+}
+
 export interface SearchEmbeddingOptions {
   embedding: string;
   userIds: string[];
@@ -127,6 +132,7 @@ export interface SearchPaginationOptions {
 }
 
 type BaseAssetSearchOptions = SearchDateOptions &
+  SearchDimensionOptions &
   SearchIdOptions &
   SearchExifOptions &
   SearchOrderOptions &
@@ -160,6 +166,7 @@ export interface AssetSearchBuilderV3Options {
 }
 
 export type SmartSearchOptions = SearchDateOptions &
+  SearchDimensionOptions &
   SearchEmbeddingOptions &
   SearchExifOptions &
   SearchOneToOneRelationOptions &

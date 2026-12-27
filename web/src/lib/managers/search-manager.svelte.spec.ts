@@ -32,4 +32,13 @@ describe('SearchManager', () => {
     searchManager.reset();
     expect(searchManager.filter.queryType).toBe('smart');
   });
+
+  it('round-trips minimum dimensions', () => {
+    searchManager.setQuery({ minWidth: 5120, minHeight: 720 });
+    expect(searchManager.filter.dimensions).toEqual({ minWidth: 5120, minHeight: 720 });
+    expect(searchManager.getQuery()).toMatchObject({ minWidth: 5120, minHeight: 720 });
+
+    searchManager.reset();
+    expect(searchManager.getQuery()).toMatchObject({ minWidth: undefined, minHeight: undefined });
+  });
 });

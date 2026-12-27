@@ -87,6 +87,10 @@ class SearchManager {
         takenAfter: searchQuery.takenAfter ? this.#toStartOfDayDate(searchQuery.takenAfter) : undefined,
         takenBefore: searchQuery.takenBefore ? this.#toStartOfDayDate(searchQuery.takenBefore) : undefined,
       },
+      dimensions: {
+        minWidth: searchQuery.minWidth,
+        minHeight: searchQuery.minHeight,
+      },
       display: {
         isArchive: searchQuery.visibility === AssetVisibility.Archive,
         isFavorite: searchQuery.isFavorite ?? false,
@@ -131,6 +135,8 @@ class SearchManager {
       takenBefore: this.filter.date.takenBefore
         ? asLocalTimeISO(this.filter.date.takenBefore.endOf('day') as DateTime<true>)
         : undefined,
+      minWidth: this.filter.dimensions.minWidth || undefined,
+      minHeight: this.filter.dimensions.minHeight || undefined,
       visibility: this.filter.display.isArchive ? AssetVisibility.Archive : undefined,
       isFavorite: this.filter.display.isFavorite || undefined,
       isNotInAlbum: this.filter.display.isNotInAlbum || undefined,

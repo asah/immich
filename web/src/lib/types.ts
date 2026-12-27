@@ -49,6 +49,11 @@ export type SearchDateFilter = {
   takenAfter?: DateTime;
 };
 
+export type SearchDimensionsFilter = {
+  minWidth?: number;
+  minHeight?: number;
+};
+
 export type SearchDisplayFilters = {
   isNotInAlbum: boolean;
   isArchive: boolean;
@@ -71,6 +76,7 @@ export type SearchFilter = {
   queryAssetId?: string;
   camera: SearchCameraFilter;
   date: SearchDateFilter;
+  dimensions: SearchDimensionsFilter;
   display: SearchDisplayFilters;
   mediaType: MediaType;
   rating?: number | null;
